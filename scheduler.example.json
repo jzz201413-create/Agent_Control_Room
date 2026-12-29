@@ -1,0 +1,59 @@
+{
+  "concurrency": 2,
+  "budget": 2,
+  "jobs": [
+    {
+      "id": "alpha",
+      "needs": [],
+      "adapter": "synthetic",
+      "argv": [
+        80,
+        0
+      ],
+      "units": 1,
+      "timeout": 25,
+      "resume": true
+    },
+    {
+      "id": "beta",
+      "needs": [],
+      "adapter": "synthetic",
+      "argv": [
+        80,
+        0
+      ],
+      "units": 1,
+      "timeout": 25,
+      "resume": false
+    },
+    {
+      "id": "join",
+      "needs": [
+        "alpha",
+        "beta"
+      ],
+      "adapter": "synthetic",
+      "argv": [
+        5,
+        0
+      ],
+      "units": 1,
+      "timeout": 25,
+      "resume": true
+    },
+    {
+      "id": "report",
+      "needs": [
+        "join"
+      ],
+      "adapter": "synthetic",
+      "argv": [
+        5,
+        0
+      ],
+      "units": 1,
+      "timeout": 25,
+      "resume": true
+    }
+  ]
+}
