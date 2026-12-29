@@ -54,6 +54,15 @@ class DashboardTests(unittest.TestCase):
             self.assertIsNone(d.read_snapshot(p))
             d.main(["--once","--input",str(p),"--output",str(out)])
             self.assertIn("INVALID_OR_MISSING_SNAPSHOT",out.read_text(encoding="utf8"))
+    def test_active_and_history_layout(self):
+        txt=d.render(self.normalize(),"",self.t)
+        active=txt.split('id="active-grid"',1)[1].split('id="history-grid"',1)[0]
+        history=txt.split('id="history-grid"',1)[1]
+        self.assertIn('Synthetic agent worker',active)
+        self.assertNotIn('Example review agent',active)
+        self.assertIn('Example review agent',history)
+        self.assertIn('history.appendChild(c)',txt)
+        self.assertIn('no-active',txt)
     def test_size_limit(self):
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)/"input.json";p.write_bytes(b" "*512001)

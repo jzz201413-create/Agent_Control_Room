@@ -20,3 +20,7 @@ Linux：`python3 dashboard.py --demo --lang zh`，从文件管理器打开 dashb
 真实项目：使用 examples/project_status.json 格式，由独立、可信的生产者核验真实状态后原子写入本机 JSON；不刷新未经核验的时间戳。单一汇总生产者避免文件覆盖冲突。运行 `python dashboard.py --input project_status.json --output dashboard.html --lang zh`。真实运行状态不依赖任务名称、路径或 PID 猜测。看板不会启动/终止任务，不扫描无关进程，不读取凭据，不开放网络端口。来源标签本身不构成认证；只有你信任的本机生产者才应写入。公开截图之前先检查项目文字是否包含隐私信息。
 
 `python -m unittest discover -v` 运行单元测试。MIT 开源。欢迎提交可复现问题。
+
+新版布局将活跃任务与历史及其他任务分区；心跳或渲染过期时，任务自动退出活跃区。本工具仍为只读、与供应商无关的界面。
+
+图中十个任务及资源数值均为合成演示，并非真实工作站数据。

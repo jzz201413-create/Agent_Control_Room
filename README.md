@@ -6,6 +6,8 @@ A local-first project and task status board for multi-agent AI assistants, bots 
 
 ![Synthetic demo](examples/demo.png)
 
+*Illustrative ten-task synthetic snapshot; the resource figures shown are synthetic, not telemetry from a real workstation.*
+
 ## Quick start
 
 Python 3.10+; no third-party dependencies, server, or account. Clone the repository, then:
@@ -44,3 +46,5 @@ python -m unittest discover -v
 ```
 
 MIT license. Contributions and reproducible bug reports welcome. This is a monitoring tool, not investment advice or proof of AI productivity.
+
+The refreshed layout separates verified running tasks from history and other tasks. If a heartbeat or renderer expires, cards automatically move out of the active section. The dashboard remains read-only and provider-agnostic.
