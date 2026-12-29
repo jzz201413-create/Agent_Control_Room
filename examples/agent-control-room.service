@@ -1,0 +1,12 @@
+# Example only. Copy into ~/.config/systemd/user/ and adapt to your own directory.
+[Unit]
+Description=Local Agent Control Room renderer
+
+[Service]
+Type=simple
+WorkingDirectory=%h/agent-control-room
+ExecStart=/usr/bin/python3 %h/agent-control-room/dashboard.py --input %h/agent-control-room/project_status.json --output %h/agent-control-room/dashboard.html
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

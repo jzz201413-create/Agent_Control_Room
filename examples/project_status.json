@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "example",
+      "title": "Synthetic example (historical)",
+      "group": "Demo",
+      "status": "completed",
+      "status_source": "manual",
+      "updated_at": "2000-01-01T00:00:00Z",
+      "stage": "Mock task finished",
+      "result": "Synthetic result only",
+      "next": "Use --demo for live synthetic illustration"
+    },
+    {
+      "id": "expired-example",
+      "title": "Expired synthetic heartbeat",
+      "status": "running",
+      "status_source": "agent",
+      "updated_at": "2000-01-01T00:00:00Z",
+      "heartbeat_ttl_seconds": 60
+    }
+  ]
+}

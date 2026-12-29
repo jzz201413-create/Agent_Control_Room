@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+dashboard.html
+demo.html
+project_status.json
+!examples/project_status.json
