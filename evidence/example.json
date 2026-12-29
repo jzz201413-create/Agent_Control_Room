@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "run_id": "example",
+  "event_id": "example-1",
+  "producer": "offline",
+  "observed_at": "2024-01-01T00:00:00Z",
+  "task": "Synthetic replay",
+  "hypothesis": "The same synthetic input yields the same summary.",
+  "environment": "demo",
+  "data_version": "fixture-v1",
+  "kind": "demo",
+  "status": "unknown",
+  "counterexample": "Different dependency versions may change outputs."
+}

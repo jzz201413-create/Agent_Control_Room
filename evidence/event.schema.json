@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research evidence v1 (stored event)",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "observed_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 90
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    },
+    "data_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "kind": {
+      "enum": [
+        "synthetic",
+        "empirical",
+        "demo",
+        "unknown"
+      ]
+    },
+    "status": {
+      "enum": [
+        "running",
+        "waiting",
+        "completed",
+        "stopped",
+        "failed",
+        "unknown"
+      ]
+    },
+    "heartbeat_ttl_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 360
+    },
+    "progress": {
+      "type": "object",
+      "properties": {
+        "current": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999999
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999999999999
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 42
+        }
+      },
+      "required": [
+        "current",
+        "total",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "conclusion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360
+    },
+    "counterexample": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360
+    },
+    "failure_reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 360
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "comparison": {
+      "type": "object",
+      "properties": {
+        "old_profile_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "new_profile_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "registry_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshots": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "platform_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "replay": {
+          "enum": [
+            "equal",
+            "different",
+            "unperformed"
+          ]
+        }
+      },
+      "required": [
+        "old_profile_sha",
+        "new_profile_sha",
+        "registry_hash",
+        "snapshots",
+        "platform_commit",
+        "replay"
+      ],
+      "additionalProperties": false
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999999999
+    },
+    "previous_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_provenance": {
+      "enum": [
+        "operator_asserted",
+        "bundled_synthetic"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "event_id",
+    "producer",
+    "observed_at",
+    "task",
+    "environment",
+    "data_version",
+    "kind",
+    "status",
+    "sequence",
+    "previous_sha256",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "running",
+              "waiting"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "heartbeat_ttl_seconds"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "failed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "failure_reason"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "comparison"
+        ]
+      },
+      "then": {
+        "required": [
+          "source_provenance",
+          "source_sha256",
+          "commit"
+        ]
+      }
+    }
+  ]
+}
